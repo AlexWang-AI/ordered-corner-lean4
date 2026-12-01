@@ -1,8 +1,12 @@
 # Polynomial Removal for the Ordered Binary Corner
 
-Lean 4 formalization accompanying Ziqian Wang's manuscript *Polynomial Removal for the Ordered Binary Corner* (21 November 2026). The manuscript is in [paper/corner-removal.pdf](paper/corner-removal.pdf); the finite construction test is [scripts/check_construction.py](scripts/check_construction.py).
+**Author:** Ziqian Wang, Xiamen University — ORCID [0009-0008-0082-2502](https://orcid.org/0009-0008-0082-2502) — [480267967@qq.com](mailto:480267967@qq.com)
 
-This settles the last outstanding single binary $2\times2$ case left open by Giraudin's 20 November 2026 partial study of the ordered corner. The corner is the ordered induced binary pattern with top row $10$ and bottom row $11$. A copy uses two strictly increasing rows and two strictly increasing columns. The indices need not be consecutive. A repair may change a zero to a one or a one to a zero. Rows and columns keep their original indices when edit distance is measured.
+Lean 4 formalization accompanying the manuscript *Polynomial Removal for the Ordered Binary Corner* (21 November 2026). Repository: [AlexWang-AI/ordered-corner-lean4](https://github.com/AlexWang-AI/ordered-corner-lean4); in the repository the manuscript is in `paper/` and the finite construction test is in `scripts/`. Public record: [isitsolved iis:2612.00646](https://isitsolved.com/journal/2612.00646/polynomial-removal-for-the-ordered-binary-corner-exponent) · [independent Lean receipt c1f6292773eb (ACCEPTED)](https://isitsolved.com/lean/receipts/c1f6292773eb).
+
+The paper completes polynomial removal for all sixteen single ordered binary $2\times2$ patterns with explicit bounds: $(d/9)^{10}$ for the eight patterns with one exceptional entry, $(d/4)^8$ for the six constant and stripe patterns, and $(d/14)^{16}$ for the two diagonal patterns. In particular it closes the last open $2\times2$ case, Giraudin's ordered corner $P=\left(\begin{smallmatrix}1&0\\1&1\end{smallmatrix}\right)$ (November 2026). Together with Shea's $3\times3$ obstruction this shows that $3$ is the smallest side length of a single ordered binary square pattern whose polynomial removal lemma can fail.
+
+The corner is the ordered induced binary pattern with top row $10$ and bottom row $11$. A copy uses two strictly increasing rows and two strictly increasing columns. The indices need not be consecutive. A repair may change a zero to a one or a one to a zero. Rows and columns keep their original indices when edit distance is measured.
 
 ## Theorems
 
