@@ -1,0 +1,192 @@
+Ordered binary corner: verified final source tree
+All project artifacts were built in an initially empty workspace. Changes during the run invalidated affected modules and their dependents. The final kernel replay covered the whole graph.
+Only the stock Lean toolchain and third-party olean caches from the locked packages were imported. All tracked external sources matched their recorded git revisions.
+Initial start UTC 2026-11-21T02:15:54.3687047Z
+PASS. Replayed 34 project modules. End UTC 2026-11-21T02:40:53.0961078Z. Wall time 313.71 seconds.
+Compiler and Lake versions
+Lean (version 4.33.0, x86_64-w64-windows-gnu, commit d8b18978322de05a8f3dba51ef03cf5461676c17, Release)
+Lake version 5.0.0-src+d8b1897 (Lean version 4.33.0)
+Locked external packages
+mathlib db584cd6d46c92f209a44c0f1c829460d327499d
+plausible b7eb3304aeae834b12dda98993a37f6a41f6f0bb
+LeanSearchClient 5f4d51b81cbd3f6b32b156bfad9056621a040404
+importGraph 16f02aa7642864af59f1ff0e384a015994db9118
+proofwidgets 4be2e3d5087eeb272cf5a8853b8f9dd025ef5957
+aesop 3448c0bcc5ce01b2d1546e483ec3620e32df3d0e
+Qq 92c15be17b7caf78c2ad767ec40f89052d908d81
+batteries 4488d40d070b9700d4d5a6aa342f0d40c31b2a2d
+Cli 6130a47896ce867c6a4a55373441e59e565bad0f
+Final input SHA-256
+302CD63C54178885B89E669F33B38F12F4DD7AE7E5CAC537B3203E3768D8FB2B  lean-toolchain
+316E038D8681D6CDF1D354A552C964B930EEAEBBD3B7C707776FE2134F7805BD  lakefile.toml
+5F1BDA3423385F61605797AFB8B57678D93E86BB6DC6F067461B244C9319938B  lake-manifest.json
+2375D45C4874D944353777EB755BCFC28BADFB6B61A565B61C510ABF51D3A23C  CornerRemoval.lean
+7CE64C760BD1FF774EFF232D397BBBC37E7D37A0AB52406DCBEF9AD25FE9AF22  Audit.lean
+091C274F5CEA211750D43F89D3044118CE472760A912C547100E57050C31139C  CornerRemoval/Basic.lean
+2765BE010EE16FD0105320077AF3B139DDBD9A984B3F4FFE917C7735D7C5BC60  CornerRemoval/CornerOrbit.lean
+BB27707475F0791FA3F1B20119D38CCB53B40F99CFCBD73EBF895E044D15B553  CornerRemoval/ForestInsertion.lean
+C669DD196FF0D3EA558AA475AF3CFD92C0E3CEFFE2777FCD34D066FF5989F097  CornerRemoval/IdentityBlock.lean
+A9193C0ADA90696345153DAC1730F82E567458EAA2E6D6ECE0FB68D9BE9B0C4D  CornerRemoval/IdentityBlockGlue.lean
+FAA2C0D353C1A877D905C0246A17AA8D5CD562FB3B556BC0D8A464F419303BB1  CornerRemoval/IdentityBlockRepairs.lean
+1C14A5350B8E26E2B0124EB1F8BF509D017A791BE70D6E335490A2581516DAA4  CornerRemoval/IdentityBlocks.lean
+F7E7D01291AFF60D3595028DB9F87E831808F4684FB14429E6887EE5AE403131  CornerRemoval/IdentityMain.lean
+791D3E846ECD116B4691FC5B56211076AB7956FDA91A927024864F96154209EC  CornerRemoval/IdentityProjection.lean
+284545B008C4C2CB90DBD30EA4577FBF58D0AB9F69AD286ACD5AD29900E76179  CornerRemoval/IdentityRestore.lean
+C28F618DB4A7ADEF2A808CB3EACE4650FC40D8F0E16DA28FFA4188B2EFEF2C63  CornerRemoval/IdentityScale.lean
+FEA5A13E905CB2361B2EBB1B41ACDDA287E82EC4025C444DF093A75F1BB011C2  CornerRemoval/IdentityThin.lean
+063DB89DD2A4BF51044C307A0BDD0B392E445235F7EB802885BFACE0163297FA  CornerRemoval/IdentityThreshold.lean
+28F6A16773E71AAF559018084652361D164210C7E7E627EC527C449138AF31E0  CornerRemoval/IdentityWeighted.lean
+345E02F85FAF1793F40836E90EB276F5C1EF49FAAB959E3B8D7D868E69A49A3C  CornerRemoval/IdentityWeights.lean
+A8D01D5840F4742A994CB5720B678BCC9BDA5062D0BCFC15F6C360B6FCC580C1  CornerRemoval/Interpolation.lean
+3817E4C4DC9E3F3A823A0C214A4C4175A83AC0C0D9FA1891E5CE8FEB0698856E  CornerRemoval/InterpolationMatrix.lean
+8DA6EAA42E4325EEED0BC0B960135D5769388A11D0B3EBA63FCF91FF998E3B38  CornerRemoval/Inversions.lean
+633919B54E946373D0660342F7FD71FDDF70E1005091AEF9ECFB2F73B6A1E914  CornerRemoval/Literature.lean
+EF6D18A1F590F90D5AAFAFBCAB3BA9A77AC5C4E7E871DF1E7EDB593E91F0879F  CornerRemoval/Main.lean
+A3CFE80FCAC0C2B1214D46F0395B07F0B720FE550AD4FCD13D686A4A3B3A3461  CornerRemoval/MainArithmetic.lean
+D2387D2CC3635D1DB2EB5023295C20B81C5C0D0469FA36EAEC94001147C391FA  CornerRemoval/Packing.lean
+CCE3DEC4D62E5165733C0065BFCF0FCA83A1870F15663835AF021D05EA2732D8  CornerRemoval/Pivots.lean
+D5A63D71094B6962A8F5418EA0C73BA6302CBB4E5C6BB5BFEBD614C9F1A62466  CornerRemoval/PivotsHeavy.lean
+1BB4F0E5D12CEA64CEC0798C40DE1A67F4E84C41C00AD8D160E3D89775C9B61A  CornerRemoval/PivotsMatrix.lean
+FD0AD8C7390A73E7177B17A18F0763389AA4BF65BC9905C1C327DFED84000613  CornerRemoval/Projections.lean
+16E37E349CCDC53A64DF421553275B72264F9CB7B63475A0108C7F234D9F23FC  CornerRemoval/Sampling.lean
+71DAA75691CD1B6D7FD604E7A8DAC1760ABC8A58B73BCC601DFE4F857CE7CC55  CornerRemoval/SamplingClasses.lean
+A0C655BAF3A0A4905F1FCCC7F9BE862F7A76A803F049371CA982D58DEE5509EE  CornerRemoval/SamplingGaps.lean
+749E27D5BE37BC53E9EF52E7595AC3FF9CFD73A073309E3DEBCF1AC79A7FE406  CornerRemoval/StripeRemoval.lean
+721FA12568AD5F70FE8E0FF8334C90A0A8319A947151775830E8A6CF7E431336  CornerRemoval/Transversal.lean
+D4A424D26634D796C2187D472223FA44C72D528A38CC1C21181A83D0DCD45CE5  CornerRemoval/TransversalArithmetic.lean
+4DADFB8131364BA3A8F5D0E7B0291BB701374EBA404E1E50DB63B7F080235BB3  verify.ps1
+Literal source scan (sorry, admit, native_decide, axiom): 0 file(s) with hits.
+Final source compile of each module in the clean workspace; all exit 0 (seconds)
+Audit  20.03
+CornerRemoval  21.45
+CornerRemoval.Basic  23.37
+CornerRemoval.CornerOrbit  24.12
+CornerRemoval.ForestInsertion  6.26
+CornerRemoval.IdentityBlock  17.55
+CornerRemoval.IdentityBlockGlue  31.89
+CornerRemoval.IdentityBlockRepairs  20.87
+CornerRemoval.IdentityBlocks  28.09
+CornerRemoval.IdentityMain  23.47
+CornerRemoval.IdentityProjection  21.70
+CornerRemoval.IdentityRestore  27.08
+CornerRemoval.IdentityScale  27.53
+CornerRemoval.IdentityThin  23.41
+CornerRemoval.IdentityThreshold  41.86
+CornerRemoval.IdentityWeighted  26.75
+CornerRemoval.IdentityWeights  24.83
+CornerRemoval.Interpolation  13.65
+CornerRemoval.InterpolationMatrix  20.60
+CornerRemoval.Inversions  23.53
+CornerRemoval.Literature  21.03
+CornerRemoval.Main  48.48
+CornerRemoval.MainArithmetic  25.45
+CornerRemoval.Packing  33.51
+CornerRemoval.Pivots  14.29
+CornerRemoval.PivotsHeavy  27.78
+CornerRemoval.PivotsMatrix  26.10
+CornerRemoval.Projections  30.38
+CornerRemoval.Sampling  17.10
+CornerRemoval.SamplingClasses  17.68
+CornerRemoval.SamplingGaps  6.73
+CornerRemoval.StripeRemoval  64.71
+CornerRemoval.Transversal  24.18
+CornerRemoval.TransversalArithmetic  28.51
+Elaborated statements and transitive axiom audit
+@CornerRemoval.polynomial_removal : ∀ {n : ℕ},
+  2 ≤ n → ∀ (M : CornerRemoval.Rect n n), (CornerRemoval.editDensity M / 9) ^ 10 ≤ CornerRemoval.copyDensity M
+@CornerRemoval.transversal_estimates : ∀ {n : ℕ},
+  0 < n →
+    ∀ (M : CornerRemoval.Rect n n) (T : Finset (CornerRemoval.Cell n n)),
+      CornerRemoval.Hits M T →
+        have t := ↑T.card / ↑n ^ 2;
+        CornerRemoval.editDensity M ≤ t + 3 * t ^ (1 / 3) ∧ t + 3 * t ^ (1 / 3) ≤ 4 * t ^ (1 / 3)
+@CornerRemoval.packing_density : ∀ {n : ℕ},
+  0 < n →
+    ∀ (M : CornerRemoval.Rect n n),
+      ∃ P,
+        CornerRemoval.IsPacking M P ∧
+          (∀ (Q : Finset (CornerRemoval.Pair n × CornerRemoval.Pair n)),
+              CornerRemoval.IsPacking M Q → Q.card ≤ P.card) ∧
+            CornerRemoval.editDensity M ^ 3 / 256 ≤ ↑P.card / ↑n ^ 2
+@CornerRemoval.Orbit.corner_orbit_bound : ∀ {n : ℕ},
+  2 ≤ n →
+    ∀ (Q : CornerRemoval.Orbit.Pattern),
+      CornerRemoval.Orbit.weight Q = 1 ∨ CornerRemoval.Orbit.weight Q = 3 →
+        ∀ (M : CornerRemoval.Rect n n),
+          (↑(CornerRemoval.Orbit.patternDistance Q M) / ↑n ^ 2 / 9) ^ 10 ≤
+            ↑(CornerRemoval.Orbit.patternCopies Q M).card / ↑n ^ 4
+CornerRemoval.Orbit.removal_except_diagonals : ∀ (Q : CornerRemoval.Orbit.Pattern),
+  Q ≠ CornerRemoval.Orbit.diagonalRep →
+    Q ≠ CornerRemoval.Orbit.antiDiagonalRep → CornerRemoval.Orbit.PolynomialRemoval Q
+CornerRemoval.Orbit.all_patterns_iff_ordered_identity : (∀ (Q : CornerRemoval.Orbit.Pattern),
+    CornerRemoval.Orbit.PolynomialRemoval Q) ↔
+  CornerRemoval.Orbit.PolynomialRemoval CornerRemoval.Orbit.diagonalRep
+@CornerRemoval.Identity.ordered_identity_bound : ∀ {n : ℕ},
+  2 ≤ n →
+    ∀ (M : CornerRemoval.Rect n n),
+      (↑(CornerRemoval.Orbit.patternDistance CornerRemoval.Orbit.diagonalRep M) / ↑n ^ 2 / 14) ^ 16 ≤
+        ↑(CornerRemoval.Orbit.patternCopies CornerRemoval.Orbit.diagonalRep M).card / ↑n ^ 4
+@CornerRemoval.Orbit.diagonal_orbit_bound : ∀ {n : ℕ},
+  2 ≤ n →
+    ∀ (Q : CornerRemoval.Orbit.Pattern),
+      Q = CornerRemoval.Orbit.diagonalRep ∨ Q = CornerRemoval.Orbit.antiDiagonalRep →
+        ∀ (M : CornerRemoval.Rect n n),
+          (↑(CornerRemoval.Orbit.patternDistance Q M) / ↑n ^ 2 / 14) ^ 16 ≤
+            ↑(CornerRemoval.Orbit.patternCopies Q M).card / ↑n ^ 4
+CornerRemoval.Orbit.polynomial_removal_all_patterns : ∀ (Q : CornerRemoval.Orbit.Pattern),
+  CornerRemoval.Orbit.PolynomialRemoval Q
+'CornerRemoval.polynomial_removal' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CornerRemoval.transversal_estimates' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CornerRemoval.packing_density' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CornerRemoval.Orbit.corner_orbit_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CornerRemoval.Orbit.row_pattern_removal' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CornerRemoval.Orbit.removal_except_diagonals' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CornerRemoval.Orbit.all_patterns_iff_ordered_identity' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CornerRemoval.Identity.ordered_identity_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CornerRemoval.Orbit.diagonal_orbit_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CornerRemoval.Orbit.polynomial_removal_all_patterns' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CornerRemoval.Identity.compatible_chain_repair' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CornerRemoval.Identity.cross_block_compatibility' does not depend on any axioms
+'CornerRemoval.Identity.diagonal_distance_le_mixed' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CornerRemoval.Identity.thin_sorted_blocks' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CornerRemoval.Identity.ordered_identity_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CornerRemoval.Orbit.all_patterns_of_lupini' depends on axioms: [propext, Classical.choice, Quot.sound]
+Allowed transitive axioms: propext, Classical.choice, Quot.sound. Checked 15 distinct declarations.
+Final kernel replay, LEAN_NUM_THREADS=1
+> leanchecker -v CornerRemoval Audit
+replaying Audit
+replaying CornerRemoval
+replaying CornerRemoval.TransversalArithmetic
+replaying CornerRemoval.Transversal
+replaying CornerRemoval.StripeRemoval
+replaying CornerRemoval.SamplingGaps
+replaying CornerRemoval.SamplingClasses
+replaying CornerRemoval.Sampling
+replaying CornerRemoval.Projections
+replaying CornerRemoval.PivotsMatrix
+replaying CornerRemoval.PivotsHeavy
+replaying CornerRemoval.Pivots
+replaying CornerRemoval.Packing
+replaying CornerRemoval.MainArithmetic
+replaying CornerRemoval.Main
+replaying CornerRemoval.Literature
+replaying CornerRemoval.Inversions
+replaying CornerRemoval.InterpolationMatrix
+replaying CornerRemoval.Interpolation
+replaying CornerRemoval.IdentityWeights
+replaying CornerRemoval.IdentityWeighted
+replaying CornerRemoval.IdentityThreshold
+replaying CornerRemoval.IdentityThin
+replaying CornerRemoval.IdentityScale
+replaying CornerRemoval.IdentityRestore
+replaying CornerRemoval.IdentityProjection
+replaying CornerRemoval.IdentityMain
+replaying CornerRemoval.IdentityBlocks
+replaying CornerRemoval.IdentityBlockRepairs
+replaying CornerRemoval.IdentityBlockGlue
+replaying CornerRemoval.IdentityBlock
+replaying CornerRemoval.ForestInsertion
+replaying CornerRemoval.CornerOrbit
+replaying CornerRemoval.Basic
+exit=0  seconds=269.74
+Full execution log SHA-256 7DE27B5603652730157A5CAD362197D79FE84F18D99DA5E06ACE2BBB30100777
