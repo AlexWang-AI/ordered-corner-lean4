@@ -20,3 +20,23 @@ import CornerRemoval
 #print axioms CornerRemoval.Identity.ordered_identity_bound
 #print axioms CornerRemoval.Orbit.diagonal_orbit_bound
 #print axioms CornerRemoval.Orbit.polynomial_removal_all_patterns
+
+#check @CornerRemoval.span_one_copy_count
+#check @CornerRemoval.span_one_removal
+#check @CornerRemoval.removal_from_copy_transversal
+#check @CornerRemoval.interleaved_staircase_gluing_budget
+#check @CornerRemoval.interleaved_staircase_gluing
+
+#print axioms CornerRemoval.span_one_copy_count
+#print axioms CornerRemoval.span_one_removal
+#print axioms CornerRemoval.removal_from_copy_transversal
+#print axioms CornerRemoval.interleaved_staircase_gluing_budget
+#print axioms CornerRemoval.interleaved_staircase_gluing
+
+#check @CornerRemoval.bounded_span_removal_pow
+#check @CornerRemoval.removal_le_columns_mul_copies
+#print axioms CornerRemoval.span_one_removal_pow
+#print axioms CornerRemoval.bounded_span_column_fiber
+#print axioms CornerRemoval.bounded_span_copy_count
+#print axioms CornerRemoval.bounded_span_removal_pow
+#print axioms CornerRemoval.removal_le_columns_mul_copies

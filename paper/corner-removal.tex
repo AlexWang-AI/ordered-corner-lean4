@@ -17,7 +17,7 @@
   \normalsize Xiamen University\\
   \normalsize ORCID \href{https://orcid.org/0009-0008-0082-2502}{0009-0008-0082-2502}\\
   \normalsize\href{mailto:480267967@qq.com}{\texttt{480267967@qq.com}}}
-\date{21 November 2026}
+\date{Revised draft, 3 December 2026}
 \begin{document}
 \maketitle
 \begin{abstract}
@@ -31,7 +31,10 @@ inserts the remaining columns in their original order, while
 preserving every constraint imposed by earlier columns. We also
 give a bound of \((d/14)^{16}n^4\) for each of the two diagonal
 patterns, for which Lupini established polynomial removal.
-The bounds for all sixteen patterns are formalized in Lean~4.
+We answer Giraudin's adjacent-row question with an edit bound
+\(O(n^{9/5})\), and prove an \(O(mn\sqrt{Kn})\) repair bound for
+arbitrarily interleaved staircase classes under a row-pair deletion
+bound \(K\).
 
 \end{abstract}
 
@@ -513,14 +516,24 @@ In the namespace \texttt{CornerRemoval}, the main theorem is
 \texttt{polynomial\_removal}. The declarations
 \texttt{Orbit.diagonal\_orbit\_bound} and
 \texttt{Orbit.polynomial\_removal\_all\_patterns} give the
-diagonal estimate and the classification. The ancillary Lean project
+diagonal estimate and the classification. The original Lean project
 contains proofs for every orbit, the dependency lockfile, and the
-kernel report in \texttt{VERIFICATION.txt}. All 34 project
+kernel report in \texttt{VERIFICATION.txt}. For the initial version, all 34 project
 modules were compiled from source and replayed with the Lean~4.33.0
 kernel using the pinned mathlib cache. The main results depend only
 on \texttt{propext}, \texttt{Classical.choice}, and \texttt{Quot.sound}.
 A separate computational check exercises the corner repair on all
 \(65{,}536\) binary \(4\times4\) matrices.
+
+The revised project also checks the short-span count and removal bound,
+the two sparse-copy estimates, and the interleaved staircase theorem
+in \texttt{CornerRemoval/OpenQuestions.lean}. Section~\ref{sec:open-questions}'s
+extension to arbitrary interleaved free parts and its asymptotic
+comparison examples are supplied as paper proofs, not as Lean
+declarations. The revised verification log is separate from the
+public receipt for the initial version.
+
+\input{open-questions}
 
 \section*{Author contributions and AI disclosure}
 Ziqian Wang selected the ordered corner problem, set the research

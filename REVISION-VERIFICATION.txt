@@ -1,0 +1,208 @@
+ORDERED BINARY CORNER - DECEMBER 3 REVISION
+Verified on Linux using pinned mathlib library dependencies.
+Public project commit below is the unchanged starting point; the revision is in this ZIP.
+All recorded commands exited 0. This is a local kernel replay, not a new independent public receipt.
+The proof source contains no sorry, admit, or custom axiom declarations.
+
+Lean (version 4.33.0, x86_64-unknown-linux-gnu, commit d8b18978322de05a8f3dba51ef03cf5461676c17, Release)
+53a36db2e086d628b886928f4ca6c7895956977e
+db584cd6d46c92f209a44c0f1c829460d327499d
+Command: lake build CornerRemoval
+⚠ [3013/3042] Replayed CornerRemoval.Pivots
+warning: CornerRemoval/Pivots.lean:59:8: Try `simp at hc'` instead of `simpa using hc'`
+
+Note: This linter can be disabled with `set_option linter.unnecessarySimpa false`
+warning: CornerRemoval/Pivots.lean:22:0: automatically included section variable(s) unused in theorem `OrderedCorner.Pivot.allocate`:
+  [Fintype J]
+consider restructuring your `variable` declarations so that the variables are not in scope or explicitly omit them:
+  omit [Fintype J] in theorem ...
+
+Note: This linter can be disabled with `set_option linter.unusedSectionVars false`
+warning: CornerRemoval/Pivots.lean:111:8: automatically included section variable(s) unused in theorem `OrderedCorner.Pivot.mem_liveColumns`:
+  [Fintype I]
+consider restructuring your `variable` declarations so that the variables are not in scope or explicitly omit them:
+  omit [Fintype I] in theorem ...
+
+Note: This linter can be disabled with `set_option linter.unusedSectionVars false`
+warning: CornerRemoval/Pivots.lean:128:0: automatically included section variable(s) unused in theorem `OrderedCorner.Pivot.draft_mono`:
+  [Fintype I]
+  [Fintype J]
+consider restructuring your `variable` declarations so that the variables are not in scope or explicitly omit them:
+  omit [Fintype I] [Fintype J] in theorem ...
+
+Note: This linter can be disabled with `set_option linter.unusedSectionVars false`
+warning: CornerRemoval/Pivots.lean:208:0: automatically included section variable(s) unused in theorem `OrderedCorner.Pivot.packing`:
+  [LinearOrder I]
+consider restructuring your `variable` declarations so that the variables are not in scope or explicitly omit them:
+  omit [LinearOrder I] in theorem ...
+
+Note: This linter can be disabled with `set_option linter.unusedSectionVars false`
+✔ [3040/3042] Built CornerRemoval.OpenQuestions (3.5s)
+✔ [3041/3042] Built CornerRemoval (2.4s)
+Build completed successfully (3042 jobs).
+Command: lake env lean -o .lake/build/lib/lean/Audit.olean Audit.lean
+@CornerRemoval.polynomial_removal : ∀ {n : ℕ},
+  2 ≤ n → ∀ (M : CornerRemoval.Rect n n), (CornerRemoval.editDensity M / 9) ^ 10 ≤ CornerRemoval.copyDensity M
+@CornerRemoval.transversal_estimates : ∀ {n : ℕ},
+  0 < n →
+    ∀ (M : CornerRemoval.Rect n n) (T : Finset (CornerRemoval.Cell n n)),
+      CornerRemoval.Hits M T →
+        have t := ↑T.card / ↑n ^ 2;
+        CornerRemoval.editDensity M ≤ t + 3 * t ^ (1 / 3) ∧ t + 3 * t ^ (1 / 3) ≤ 4 * t ^ (1 / 3)
+@CornerRemoval.packing_density : ∀ {n : ℕ},
+  0 < n →
+    ∀ (M : CornerRemoval.Rect n n),
+      ∃ P,
+        CornerRemoval.IsPacking M P ∧
+          (∀ (Q : Finset (CornerRemoval.Pair n × CornerRemoval.Pair n)),
+              CornerRemoval.IsPacking M Q → Q.card ≤ P.card) ∧
+            CornerRemoval.editDensity M ^ 3 / 256 ≤ ↑P.card / ↑n ^ 2
+@CornerRemoval.Orbit.corner_orbit_bound : ∀ {n : ℕ},
+  2 ≤ n →
+    ∀ (Q : CornerRemoval.Orbit.Pattern),
+      CornerRemoval.Orbit.weight Q = 1 ∨ CornerRemoval.Orbit.weight Q = 3 →
+        ∀ (M : CornerRemoval.Rect n n),
+          (↑(CornerRemoval.Orbit.patternDistance Q M) / ↑n ^ 2 / 9) ^ 10 ≤
+            ↑(CornerRemoval.Orbit.patternCopies Q M).card / ↑n ^ 4
+CornerRemoval.Orbit.removal_except_diagonals : ∀ (Q : CornerRemoval.Orbit.Pattern),
+  Q ≠ CornerRemoval.Orbit.diagonalRep →
+    Q ≠ CornerRemoval.Orbit.antiDiagonalRep → CornerRemoval.Orbit.PolynomialRemoval Q
+CornerRemoval.Orbit.all_patterns_iff_ordered_identity : (∀ (Q : CornerRemoval.Orbit.Pattern),
+    CornerRemoval.Orbit.PolynomialRemoval Q) ↔
+  CornerRemoval.Orbit.PolynomialRemoval CornerRemoval.Orbit.diagonalRep
+@CornerRemoval.Identity.ordered_identity_bound : ∀ {n : ℕ},
+  2 ≤ n →
+    ∀ (M : CornerRemoval.Rect n n),
+      (↑(CornerRemoval.Orbit.patternDistance CornerRemoval.Orbit.diagonalRep M) / ↑n ^ 2 / 14) ^ 16 ≤
+        ↑(CornerRemoval.Orbit.patternCopies CornerRemoval.Orbit.diagonalRep M).card / ↑n ^ 4
+@CornerRemoval.Orbit.diagonal_orbit_bound : ∀ {n : ℕ},
+  2 ≤ n →
+    ∀ (Q : CornerRemoval.Orbit.Pattern),
+      Q = CornerRemoval.Orbit.diagonalRep ∨ Q = CornerRemoval.Orbit.antiDiagonalRep →
+        ∀ (M : CornerRemoval.Rect n n),
+          (↑(CornerRemoval.Orbit.patternDistance Q M) / ↑n ^ 2 / 14) ^ 16 ≤
+            ↑(CornerRemoval.Orbit.patternCopies Q M).card / ↑n ^ 4
+CornerRemoval.Orbit.polynomial_removal_all_patterns : ∀ (Q : CornerRemoval.Orbit.Pattern),
+  CornerRemoval.Orbit.PolynomialRemoval Q
+'CornerRemoval.polynomial_removal' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CornerRemoval.transversal_estimates' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CornerRemoval.packing_density' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CornerRemoval.Orbit.corner_orbit_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CornerRemoval.Orbit.row_pattern_removal' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CornerRemoval.Orbit.removal_except_diagonals' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CornerRemoval.Orbit.all_patterns_iff_ordered_identity' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CornerRemoval.Identity.ordered_identity_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CornerRemoval.Orbit.diagonal_orbit_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CornerRemoval.Orbit.polynomial_removal_all_patterns' depends on axioms: [propext, Classical.choice, Quot.sound]
+@CornerRemoval.span_one_copy_count : ∀ {r n : ℕ} (M : CornerRemoval.Rect r n),
+  CornerRemoval.RowSpanAtMost M 1 → (CornerRemoval.copies M).card ≤ n.choose 2
+@CornerRemoval.span_one_removal : ∀ {n : ℕ} (M : CornerRemoval.Rect n n),
+  2 ≤ n →
+    CornerRemoval.RowSpanAtMost M 1 → ↑(CornerRemoval.distance M) ≤ 9 * ↑n ^ 2 * (↑(n.choose 2) / ↑n ^ 4) ^ (1 / 10)
+@CornerRemoval.removal_from_copy_transversal : ∀ {n : ℕ} (M : CornerRemoval.Rect n n),
+  0 < n →
+    CornerRemoval.editDensity M ≤
+      ↑(CornerRemoval.copies M).card / ↑n ^ 2 + 3 * (↑(CornerRemoval.copies M).card / ↑n ^ 2) ^ (1 / 3)
+@CornerRemoval.interleaved_staircase_gluing_budget : ∀ {n m k L : ℕ} (A : CornerRemoval.Rect n n)
+  (group : OrderedCorner.ClassMap n m),
+  CornerRemoval.HasPairCovers A k →
+    0 < L →
+      (∀ (c : Fin n), group c = none → ∀ (i : Fin n), ¬A i c) →
+        (∀ (a b : Fin n), a ≤ b → group a = group b → ∀ (i : Fin n), A i a → A i b) →
+          CornerRemoval.distance A * L ≤ n * (n * (m * (2 * k))) + n * (m * (L - 1)) * L
+@CornerRemoval.interleaved_staircase_gluing : ∀ {n m k : ℕ} (A : CornerRemoval.Rect n n)
+  (group : OrderedCorner.ClassMap n m),
+  CornerRemoval.HasPairCovers A k →
+    (∀ (c : Fin n), group c = none → ∀ (i : Fin n), ¬A i c) →
+      (∀ (a b : Fin n), a ≤ b → group a = group b → ∀ (i : Fin n), A i a → A i b) →
+        ↑(CornerRemoval.distance A) ≤ 3 * ↑m * ↑n * √(↑k * ↑n)
+'CornerRemoval.span_one_copy_count' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CornerRemoval.span_one_removal' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CornerRemoval.removal_from_copy_transversal' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CornerRemoval.interleaved_staircase_gluing_budget' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CornerRemoval.interleaved_staircase_gluing' depends on axioms: [propext, Classical.choice, Quot.sound]
+@CornerRemoval.bounded_span_removal_pow : ∀ {n : ℕ} (M : CornerRemoval.Rect n n),
+  2 ≤ n →
+    ∀ (h : ℕ),
+      CornerRemoval.RowSpanAtMost M h →
+        (CornerRemoval.editDensity M / 9) ^ 10 ≤ ↑((h + 1) ^ 2 / 4 * n.choose 2) / ↑n ^ 4
+@CornerRemoval.removal_le_columns_mul_copies : ∀ {r n : ℕ} (M : CornerRemoval.Rect r n),
+  CornerRemoval.distance M ≤ n * (CornerRemoval.copies M).card
+'CornerRemoval.span_one_removal_pow' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CornerRemoval.bounded_span_column_fiber' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CornerRemoval.bounded_span_copy_count' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CornerRemoval.bounded_span_removal_pow' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CornerRemoval.removal_le_columns_mul_copies' depends on axioms: [propext, Classical.choice, Quot.sound]
+Command: lake env leanchecker -v CornerRemoval Audit
+replaying Audit
+replaying CornerRemoval
+replaying CornerRemoval.IdentityBlockGlue
+replaying CornerRemoval.ForestInsertion
+replaying CornerRemoval.IdentityThreshold
+replaying CornerRemoval.InterpolationMatrix
+replaying CornerRemoval.Interpolation
+replaying CornerRemoval.IdentityBlockRepairs
+replaying CornerRemoval.PivotsMatrix
+replaying CornerRemoval.IdentityBlocks
+replaying CornerRemoval.SamplingGaps
+replaying CornerRemoval.OpenQuestions
+replaying CornerRemoval.IdentityProjection
+replaying CornerRemoval.Pivots
+replaying CornerRemoval.IdentityRestore
+replaying CornerRemoval.IdentityScale
+replaying CornerRemoval.Packing
+replaying CornerRemoval.Main
+replaying CornerRemoval.IdentityWeights
+replaying CornerRemoval.Sampling
+replaying CornerRemoval.MainArithmetic
+replaying CornerRemoval.TransversalArithmetic
+replaying CornerRemoval.Inversions
+replaying CornerRemoval.Transversal
+replaying CornerRemoval.IdentityThin
+replaying CornerRemoval.SamplingClasses
+replaying CornerRemoval.IdentityMain
+replaying CornerRemoval.Projections
+replaying CornerRemoval.PivotsHeavy
+replaying CornerRemoval.CornerOrbit
+replaying CornerRemoval.IdentityWeighted
+replaying CornerRemoval.Basic
+replaying CornerRemoval.StripeRemoval
+Command: lake build +CornerRemoval.IdentityBlock +CornerRemoval.Literature
+✔ [3008/3043] Built CornerRemoval.IdentityBlock (2.7s)
+⚠ [3015/3043] Replayed CornerRemoval.Pivots
+warning: CornerRemoval/Pivots.lean:59:8: Try `simp at hc'` instead of `simpa using hc'`
+
+Note: This linter can be disabled with `set_option linter.unnecessarySimpa false`
+warning: CornerRemoval/Pivots.lean:22:0: automatically included section variable(s) unused in theorem `OrderedCorner.Pivot.allocate`:
+  [Fintype J]
+consider restructuring your `variable` declarations so that the variables are not in scope or explicitly omit them:
+  omit [Fintype J] in theorem ...
+
+Note: This linter can be disabled with `set_option linter.unusedSectionVars false`
+warning: CornerRemoval/Pivots.lean:111:8: automatically included section variable(s) unused in theorem `OrderedCorner.Pivot.mem_liveColumns`:
+  [Fintype I]
+consider restructuring your `variable` declarations so that the variables are not in scope or explicitly omit them:
+  omit [Fintype I] in theorem ...
+
+Note: This linter can be disabled with `set_option linter.unusedSectionVars false`
+warning: CornerRemoval/Pivots.lean:128:0: automatically included section variable(s) unused in theorem `OrderedCorner.Pivot.draft_mono`:
+  [Fintype I]
+  [Fintype J]
+consider restructuring your `variable` declarations so that the variables are not in scope or explicitly omit them:
+  omit [Fintype I] [Fintype J] in theorem ...
+
+Note: This linter can be disabled with `set_option linter.unusedSectionVars false`
+warning: CornerRemoval/Pivots.lean:208:0: automatically included section variable(s) unused in theorem `OrderedCorner.Pivot.packing`:
+  [LinearOrder I]
+consider restructuring your `variable` declarations so that the variables are not in scope or explicitly omit them:
+  omit [LinearOrder I] in theorem ...
+
+Note: This linter can be disabled with `set_option linter.unusedSectionVars false`
+✔ [3043/3043] Built CornerRemoval.Literature (2.7s)
+Build completed successfully (3043 jobs).
+Command: lake env leanchecker -v CornerRemoval.IdentityBlock CornerRemoval.Literature
+replaying CornerRemoval.Literature
+replaying CornerRemoval.IdentityBlock
+
+Finite supplemental check (not a proof):
+PASS: 36067 staircase matrices; 16272 with corners; 244080 surviving-anchor checks

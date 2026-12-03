@@ -2,6 +2,7 @@ import CornerRemoval.Main
 import CornerRemoval.Packing
 import CornerRemoval.StripeRemoval
 import CornerRemoval.IdentityMain
+import CornerRemoval.OpenQuestions
 
 namespace CornerRemoval.Orbit
 

@@ -1,0 +1,148 @@
+\section{Short row span and interleaved staircase classes}
+\label{sec:open-questions}
+
+We address the staircase alternative of Question~2 and Question~4 in
+\cite[Section~8]{giraudin}; Question~1 is Theorem~\ref{thm:main}.
+In this section write \(N=N_P(M)\) and \(D=D_P(M)\).
+
+\begin{corollary}[Adjacent rows]\label{cor:adjacent}
+Suppose every corner in an \(n\times n\) matrix uses adjacent rows.
+For \(n\ge2\),
+\[
+ D\le 9 n^2\left(\frac{\binom n2}{n^4}\right)^{1/10}
+  = 9\,2^{-1/10}(1-1/n)^{1/10}n^{9/5}.
+\]
+\end{corollary}
+\begin{proof}
+Write \(10\) and \(11\) for the two row types on a fixed pair of columns.
+If there were two distinct copies on that column pair, the earlier top row
+and the later bottom row would form a copy of span at least two.
+Thus each pair of columns supports at most one copy, as in
+\cite[Lemma~15]{giraudin}. Substitution in Theorem~\ref{thm:main}
+gives the claim. This instantiates \cite[Corollary~16]{giraudin} with
+removal exponent \(10\), so Question~4 has an affirmative answer with
+\(\alpha=1/5\).
+\end{proof}
+
+More generally, if all row spans are at most \(h\), fix a column pair
+that supports some copy. Let \(i_0\) be the earliest top row of any
+copy on that pair and \(j_1\) the latest bottom row. Their row types
+are \(10\) and \(11\), respectively, so they form a copy and
+\(j_1-i_0\le h\). All participating rows therefore lie in at most
+\(h+1\) positions. The two participating types are disjoint, and their
+counts have product at most \(\lfloor(h+1)^2/4\rfloor\). This
+refines the per-column-pair bound in \cite[Lemma~15]{giraudin} and gives
+\[
+ D\le 9n^2\left(\frac{\lfloor(h+1)^2/4\rfloor\binom{n}{2}}{n^4}\right)^{1/10}.
+\]
+The per-pair factor can be attained when there is room for \(h+1\) rows:
+place the two types in consecutive, as nearly equal as possible blocks,
+with other rows zero and other columns zero.
+
+For very few conflicts it is preferable to use a transversal. Selecting
+the upper-left cell of every copy gives a set of size at most \(N\).
+If \(m\) adjacent row pairs carry exactly one copy each and there are no
+other copies, then \(N=m\). Also, zeroing the top row of each such pair
+changes at most \(nm\) entries and creates no corner. Consequently
+\[
+                   D\le \min\{nm,\ m+3n^{4/3}m^{1/3}\}.
+\]
+The second term follows from Theorem~\ref{thm:hit}, using the monotonicity
+of \(t+3t^{1/3}\). Neither bound establishes the proposed
+\(O(n\sqrt m)\) estimate of \cite[Section~7]{giraudin}.
+
+\begin{theorem}[Interleaved staircase gluing]\label{thm:interleaved}
+Suppose the nonzero columns of an \(n\times n\) matrix are partitioned
+into \(m\) staircase classes (arbitrarily interleaved in the original
+column order). Suppose every pair of rows can be made \(P\)-free by
+deleting at most \(K\) columns from the pair. Then
+\[
+                         D\le 3mn\sqrt{Kn}.
+\]
+\end{theorem}
+\begin{proof}
+If \(K=0\) or \(n=0\) then there is no corner. Otherwise let
+\(L\ge1\) be an integer. Mark the first \(K\) ones and the last
+\(K\) zeros of each row in each class, marking all bits of a type if
+there are too few. Choose a common residue uniformly modulo \(L\),
+and in each class anchor the positions with that residue in class
+order. Each column in a class is anchored with probability \(1/L\).
+Discard every row containing a marked anchor. Since there are at most
+\(2Kmn\) marks, some residue discards at most \(2Kmn/L\) rows.
+For every residue all unanchored runs in each class have length
+at most \(L-1\), including initial and final runs.
+
+We show that the surviving anchors are \(P\)-free. If a copy on
+surviving rows \(i<j\) uses anchors \(c<d\), then \(c\) is an
+unmarked one in both rows. Ones form suffixes in the class of \(c\).
+The two sets of ones on that class at or before \(c\) are nested,
+and each has size at least \(K+1\). There are therefore at least
+\(K+1\) common one-columns at or before \(c\). Also, \(d\) is an
+unmarked zero in the upper row. In the class of \(d\) there are at
+least \(K+1\) upper-row zeros at or after \(d\); all have a one
+in the lower row, since the lower row has a one at \(d\). Deleting
+at most \(K\) columns leaves a column in each of the two sets, and
+any such pair is a copy. This contradicts the hypothesis on the
+original row pair.
+
+Use Lemma~\ref{lem:insert} on the surviving rows with these anchors
+and put back all discarded rows as zero rows at their original
+indices. This costs at most \(mn(L-1)+2Kmn^2/L\) entries. Choose
+\(L=\lceil\sqrt{Kn}\rceil\), so \(L-1\le\sqrt{Kn}\le L\).
+\end{proof}
+
+This proves the staircase alternative of Question~2 with dependence
+linear in \(m\), without bounding the number of consecutive runs of
+classes. It does not require the repair itself to remain a staircase.
+By \cite[Corollary~12]{giraudin}, the result removes the conditional
+hypothesis in that corollary with \(a=1\): for arbitrary square
+matrices with every row-pair deletion distance at most \(\kappa n\),
+\(D=O(\kappa^{1/5}n^2)\) for \(0<\kappa\le1\).
+
+For completeness, there is also a weaker bound for the other branch
+of Question~2. Suppose the columns are partitioned into \(b\)
+arbitrarily interleaved parts, each of whose restrictions is
+\(P\)-free, and the pair deletion bound is \(K\). Then
+\[
+                        D\le 2\sqrt{3b}\,n^{7/4}K^{1/4}.
+\]
+Indeed, apply the bottom-up pivot rule separately to each part with
+threshold \(s\ge1\). At a row with at least \(s\) ones in unassigned
+columns of this part, assign those columns as a class. Every earlier
+row was already a suffix on that class: the pivot row is all ones
+there, and the restriction to the part is free. Later rows, processed
+earlier, have only zeros on that class. The rule merely erases the
+remaining unassigned ones at each row, at a cost of at most
+\(bn(s-1)\). An erased upper-row one is in a column whose entries below
+the upper row were already zero after those later rows were processed;
+those entries are never altered again. Thus no erased one can be the
+upper-right zero of a new corner, and no other new corner is possible
+under a one-to-zero edit. The original pair covers remain valid.
+There are at most \(n/s\) classes in total. Theorem~\ref{thm:interleaved}
+adds at most \(3n^2\sqrt{Kn}/s\) edits. For \(K>0\) take
+\(s=\lceil\sqrt{3n\sqrt{Kn}/b}\rceil\); the case \(K=0\) is free.
+This estimate does not establish the \(O(n^{3/2}\sqrt K)\) scale for
+two arbitrary interleaved free parts.
+
+The quadratic copy count in the adjacent-row corollary is sharp in
+order (indeed, in its leading constant). Partition the columns into
+consecutive groups of size two, with one group of size three if needed.
+For each group in reverse order, insert two consecutive prefix rows:
+the first includes exactly the earlier groups of columns, the second
+also includes the current group. Omit the pair belonging to the first
+group if necessary and pad the remaining rows with zeros. Rows
+belonging to different pairs cannot form a corner since the earlier
+row contains the later row. Each pair contributes precisely the
+column pairs joining an earlier group to its group, so the number
+of copies is \(\binom n2-O(n)\). This only limits improvements based
+on total copy count; it is not a lower bound on edit distance.
+
+\paragraph{Remaining quantitative questions.}
+Theorem~\ref{thm:interleaved} does not establish the \(O(K)\) per-row
+bound for three staircase classes in Question~3, nor does it close
+the \(n^{4/3}\) versus \(n^{3/2}\) gap for two consecutive
+\(P\)-free intervals at \(K=1\) in Question~5. In Question~4,
+\cite[Proposition~23]{giraudin} implies that no universal exponent
+\(\alpha>2/3\) is possible; the exact best \(\alpha\) is not determined
+here. These exponents refer to the span-one edit bound and are not
+the general removal exponents from Theorem~\ref{thm:main}.

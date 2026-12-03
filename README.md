@@ -8,6 +8,16 @@ The paper completes polynomial removal for all sixteen single ordered binary $2\
 
 The corner is the ordered induced binary pattern with top row $10$ and bottom row $11$. A copy uses two strictly increasing rows and two strictly increasing columns. The indices need not be consecutive. A repair may change a zero to a one or a one to a zero. Rows and columns keep their original indices when edit distance is measured.
 
+The code is licensed under [MIT](LICENSE). The preprint is distributed
+under [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/).
+
+## December 3 revision
+
+The draft and `CornerRemoval/OpenQuestions.lean` build on public commit
+`53a36db`. The independent public receipt linked above is for the earlier
+release, not for this revision. See `REVISION-VERIFICATION.txt` for the
+checks and scope of the revision.
+
 ## Theorems
 
 | Result | Lean declaration |
